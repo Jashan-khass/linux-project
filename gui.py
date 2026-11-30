@@ -411,17 +411,18 @@ def refresh_dashboard_now():
 
     if highest_usage >= 90:
         status = "CRITICAL"
-        color = "#f38ba8"
+        color = "#ef4444"
     elif highest_usage >= 80:
         status = "WARNING"
-        color = "#f9e2af"
+        color = "#eab308"
     else:
         status = "NORMAL"
-        color = "#a6e3a1"
+        color = "#22c55e"
 
     status_label.config(
         text=f"SYSTEM STATUS: {status}",
-        fg=color
+        bg=color,
+        fg="#ffffff"
     )
 
 
@@ -711,8 +712,10 @@ status_label = tk.Label(
     status_frame,
     text="SYSTEM STATUS: NORMAL",
     font=("Arial", 12, "bold"),
-    bg="#1e1e2e",
-    fg="#a6e3a1"
+    bg="#22c55e",
+    fg="#ffffff",
+    padx=15,
+    pady=8
 )
 
 status_label.pack(anchor="w")
