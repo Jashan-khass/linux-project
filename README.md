@@ -21,14 +21,19 @@ Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, dis
 - Modern dark-themed dashboard
 - CPU, RAM and Disk usage cards
 - Live resource usage progress bars
-- Dynamic resource status indicator
+- Real-time CPU, RAM and Disk monitoring charts
+- Dynamic color-coded system status indicator
+- Automatic NORMAL, WARNING and CRITICAL status detection
 - System information panel
 - Running process counter
+- Automatic dashboard refresh
+- Last Updated timestamp
 - Manual dashboard refresh
 - Dedicated information windows
 - Process monitoring and search
 - System health checker
-- JSON report generation
+- JSON report generation with multiple-click protection
+- Background report generation using threading
 
 ### 3. CPU Monitoring
 - CPU usage percentage
@@ -69,11 +74,24 @@ Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, dis
 - RAM usage monitoring
 - Disk usage monitoring
 - NORMAL, WARNING and CRITICAL status
+- Resource warnings and critical alerts
 
-### 9. JSON Report Generator
+### 9. Dynamic System Status Indicator
+- Automatically monitors CPU, RAM and Disk usage
+- Updates system status every second
+- Green indicator for NORMAL status
+- Yellow indicator for WARNING status
+- Red indicator for CRITICAL status
+- WARNING threshold: 80% resource usage
+- CRITICAL threshold: 90% resource usage
+
+### 10. JSON Report Generator
 - Generate system monitoring reports
 - Export system information in JSON format
 - Save reports inside the reports directory
+- Background report generation
+- Prevent multiple clicks during report generation
+- Success and error notifications
 
 ## 📸 Application Screenshot
 
@@ -87,6 +105,7 @@ Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, dis
 - psutil – System and process monitoring
 - Tkinter – Graphical User Interface
 - ttk – GUI widgets and progress bars
+- Matplotlib – System monitoring charts
 - Linux (Ubuntu on WSL2)
 - Git and GitHub
 
@@ -138,7 +157,7 @@ On Ubuntu:
 
 ```bash
 sudo apt update
-sudo apt install python3-psutil python3-tk -y
+sudo apt install python3-psutil python3-tk python3-matplotlib -y
 ```
 
 ## ▶️ How to Run
@@ -157,9 +176,13 @@ Choose your preferred mode:
 
 You can also run the CLI or GUI separately:
 
+**Run CLI:**
+
 ```bash
 python3 main.py
 ```
+
+**Run GUI:**
 
 ```bash
 python3 gui.py
@@ -172,18 +195,20 @@ python3 gui.py
 - System resource monitoring
 - Process management and searching
 - GUI development using Tkinter
+- Data visualization using Matplotlib
+- Multithreading in Python
 - Modular Python programming
 - JSON report generation
 - Git and GitHub version control
 
 ## 🔮 Future Improvements
 
-- Real-time CPU and RAM usage graphs
 - Network speed monitoring
 - Advanced process management
 - System notifications
 - Improved dashboard customization
 - Additional report formats
+- Configurable monitoring thresholds
 
 ## 👨‍💻 Author
 
