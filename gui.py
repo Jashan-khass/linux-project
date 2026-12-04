@@ -1,4 +1,4 @@
-
+import webbrowser
 import tkinter as tk
 from modules.cpu import get_cpu_info
 from modules.cpu import get_cpu_data
@@ -18,6 +18,8 @@ import threading
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from collections import deque
+from github_api.dashboard import get_github_dashboard_data
+
 # Performance chart data
 cpu_history = deque(maxlen=20)
 ram_history = deque(maxlen=20)
@@ -789,6 +791,202 @@ process_count_label = tk.Label(
 
 process_count_label.pack(anchor="w", pady=8)
 
+
+# GITHUB REPOSITORY DASHBOARD
+
+github_frame = tk.Frame(
+    content_frame,
+    bg="#313244",
+    padx=15,
+    pady=12
+)
+
+github_frame.pack(fill="x", padx=35, pady=10)
+
+github_title = tk.Label(
+    github_frame,
+    text="GITHUB REPOSITORY",
+    font=("Arial", 13, "bold"),
+    bg="#313244",
+    fg="#cba6f7"
+)
+
+github_title.pack(anchor="w", pady=5)
+
+github_repo_label = tk.Label(
+    github_frame,
+    text="Repository: Not loaded",
+    font=("Arial", 11, "bold", "underline"),
+    bg="#313244",
+    fg="#89b4fa",
+    cursor="hand2"
+)
+
+github_repo_label.pack(anchor="w", pady=4)
+
+github_repository_url = None
+
+
+def open_github_repository(event=None):
+    if github_repository_url:
+        webbrowser.open(github_repository_url)
+
+
+github_repo_label.bind(
+    "<Button-1>",
+    open_github_repository
+)
+
+github_stats_label = tk.Label(
+    github_frame,
+    text="Stars: -- | Forks: -- | Language: --",
+    font=("Arial", 10),
+    bg="#313244",
+    fg="white"
+)
+
+github_stats_label.pack(anchor="w", pady=4)
+
+
+github_commits_label = tk.Label(
+    github_frame,
+    text="Recent Commits: Not loaded",
+    font=("Arial", 10),
+    bg="#313244",
+    fg="white",
+    wraplength=750,
+    justify="left",
+    anchor="w"
+)
+
+github_commits_label.pack(anchor="w", pady=5)
+
+github_activity_label = tk.Label(
+    github_frame,
+    text="Commits: -- | Issues: -- | Contributors: --",
+    font=("Arial", 10),
+    bg="#313244",
+    fg="white"
+)
+
+github_activity_label.pack(anchor="w", pady=4)
+
+github_status_label = tk.Label(
+    github_frame,
+    text="Status: Waiting for GitHub data",
+    font=("Arial", 9),
+    bg="#313244",
+    fg="#a6adc8"
+)
+
+github_status_label.pack(anchor="w", pady=5)
+
+
+def update_github_widgets(data):
+    repository = data["repository"]
+    global github_repository_url
+    commits = data["commits"]
+    issues = data["issues"]
+    contributors = data["contributors"]
+    errors = data["errors"]
+
+    if repository:
+        github_repository_url = repository["url"]
+        github_repo_label.config(
+            text=f"Repository: {repository['name']}"
+        )
+
+        github_stats_label.config(
+            text=(
+                f"Stars: {repository['stars']} | "
+                f"Forks: {repository['forks']} | "
+                f"Language: {repository['language']}"
+            )
+        )
+    else:
+        github_repository_url = None
+        github_repo_label.config(text="Repository: Unavailable")
+
+    if commits:
+        commit_text = "RECENT COMMITS:\n"
+
+        for index, commit in enumerate(commits[:5], start=1):
+            commit_text += (
+                f"\n{index}. {commit['message']}\n"
+                f"   Author: {commit['author']}\n"
+                f"   ID: {commit['id']}\n"
+            )
+
+        github_commits_label.config(text=commit_text)
+
+    else:
+        github_commits_label.config(
+            text="Recent Commits: Unavailable"
+        )
+
+    github_activity_label.config(
+        text=(
+            f"Recent commits fetched: {len(commits or [])} | "
+            f"Issues fetched: {len(issues or [])} | "
+            f"Contributors fetched: {len(contributors or [])}"
+        )
+    )
+
+    if errors:
+        github_status_label.config(
+            text="Status: Some GitHub data could not be loaded",
+            fg="#f38ba8"
+        )
+    else:
+        github_status_label.config(
+            text="Status: GitHub data loaded successfully",
+            fg="#a6e3a1"
+        )
+
+
+def fetch_github_data():
+    github_refresh_button.config(state="disabled")
+    github_status_label.config(
+        text="Status: Fetching GitHub data...",
+        fg="#f9e2af"
+    )
+
+    def worker():
+        data = get_github_dashboard_data()
+
+        root.after(
+            0,
+            finish_github_refresh,
+            data
+        )
+
+    threading.Thread(
+        target=worker,
+        daemon=True
+    ).start()
+
+
+def finish_github_refresh(data):
+    update_github_widgets(data)
+    github_refresh_button.config(state="normal")
+
+
+github_refresh_button = tk.Button(
+    github_frame,
+    text="Refresh GitHub Data",
+    command=fetch_github_data,
+    font=("Arial", 10, "bold"),
+    bg="#45475a",
+    fg="white",
+    activebackground="#585b70",
+    activeforeground="white",
+    cursor="hand2",
+    padx=12,
+    pady=7
+)
+
+github_refresh_button.pack(anchor="w", pady=8)
+
 # SYSTEM TOOLS SECTION
 
 tools_title = tk.Label(
@@ -867,6 +1065,9 @@ report_button = create_tool_button(
 
 # Start live dashboard
 update_dashboard()
+
+# Load GitHub repository data
+fetch_github_data()
 
 # DASHBOARD FOOTER
 
