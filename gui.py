@@ -465,7 +465,7 @@ root = tk.Tk()
 root.title("Linux System Manager")
 
 # Window size
-root.geometry("900x780")
+root.geometry("1100x780")
 
 # Window background
 root.configure(bg="#1e1e2e")
@@ -473,10 +473,73 @@ root.configure(bg="#1e1e2e")
 
 # Professional dark theme
 
-root.minsize(800, 700)
-# SCROLLABLE DASHBOARD
+root.minsize(950, 700)
 
-main_container = tk.Frame(root, bg="#1e1e2e")
+
+# ===== MAIN APPLICATION LAYOUT =====
+
+app_shell = tk.Frame(root, bg="#1e1e2e")
+app_shell.pack(fill="both", expand=True)
+
+# ===== LEFT SIDEBAR =====
+
+sidebar_frame = tk.Frame(
+    app_shell,
+    bg="#181825",
+    width=210
+)
+
+sidebar_frame.pack(side="left", fill="y")
+sidebar_frame.pack_propagate(False)
+
+# Application title
+brand_label = tk.Label(
+    sidebar_frame,
+    text="SYSTEM MANAGER",
+    bg="#181825",
+    fg="#cba6f7",
+    font=("Arial", 16, "bold")
+)
+
+brand_label.pack(anchor="w", padx=20, pady=(30, 5))
+
+# Application subtitle
+subtitle_label = tk.Label(
+    sidebar_frame,
+    text="Linux Monitoring",
+    bg="#181825",
+    fg="#a6adc8",
+    font=("Arial", 10)
+)
+
+subtitle_label.pack(anchor="w", padx=20, pady=(0, 30))
+
+# Navigation heading
+nav_heading = tk.Label(
+    sidebar_frame,
+    text="WORKSPACE",
+    bg="#181825",
+    fg="#6c7086",
+    font=("Arial", 9, "bold")
+)
+
+nav_heading.pack(anchor="w", padx=20, pady=(10, 10))
+
+# ===== RIGHT MAIN AREA =====
+
+main_area = tk.Frame(
+    app_shell,
+    bg="#1e1e2e"
+)
+
+main_area.pack(side="right", fill="both", expand=True)
+
+# Existing scrollable dashboard container
+main_container = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
 main_container.pack(fill="both", expand=True)
 
 canvas = tk.Canvas(
@@ -495,6 +558,244 @@ canvas.configure(yscrollcommand=scrollbar.set)
 
 scrollbar.pack(side="right", fill="y")
 canvas.pack(side="left", fill="both", expand=True)
+
+
+#SIDEBAR NAVIGATION
+
+def show_dashboard_page():
+    """Return to the top of the existing dashboard."""
+    canvas.yview_moveto(0)
+
+
+dashboard_button = tk.Button(
+    sidebar_frame,
+    text="  🏠  Dashboard",
+    command=show_dashboard_page,
+    bg="#313244",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+dashboard_button.pack(fill="x", padx=12, pady=5)
+
+
+# CPU Navigation Button
+cpu_nav_button = tk.Button(
+    sidebar_frame,
+    text="  CPU Monitoring",
+    command=show_cpu_info,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+cpu_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# RAM Navigation Button
+ram_nav_button = tk.Button(
+    sidebar_frame,
+    text="  RAM Monitoring",
+    command=show_ram_info,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+ram_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# Disk Navigation Button
+disk_nav_button = tk.Button(
+    sidebar_frame,
+    text="  Disk Monitoring",
+    command=show_disk_info,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+disk_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# Disk Navigation Button
+disk_nav_button = tk.Button(
+    sidebar_frame,
+    text="  Disk Monitoring",
+    command=show_disk_info,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+disk_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# Process Navigation Button
+process_nav_button = tk.Button(
+    sidebar_frame,
+    text="  Process Monitoring",
+    command=show_process_info,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+process_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# Process Search Navigation Button
+search_nav_button = tk.Button(
+    sidebar_frame,
+    text="  Process Search",
+    command=show_search_window,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+search_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# System Health Navigation Button
+health_nav_button = tk.Button(
+    sidebar_frame,
+    text="  System Health",
+    command=show_health_info,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+health_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# GitHub Navigation Function
+def show_github_section():
+    root.update_idletasks()
+
+    total_height = content_frame.winfo_height()
+
+    if total_height > 0:
+        position = github_frame.winfo_y() / total_height
+        canvas.yview_moveto(position)
+
+
+# GitHub Navigation Button
+github_nav_button = tk.Button(
+    sidebar_frame,
+    text="  GitHub Repository",
+    command=show_github_section,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+github_nav_button.pack(fill="x", padx=12, pady=3)
+
+
+# System Tools Navigation Function
+def show_tools_section():
+    root.update_idletasks()
+
+    total_height = content_frame.winfo_height()
+
+    if total_height > 0:
+        position = tools_frame.winfo_y() / total_height
+        canvas.yview_moveto(position)
+
+
+# System Tools Navigation Button
+tools_nav_button = tk.Button(
+    sidebar_frame,
+    text="  System Tools",
+    command=show_tools_section,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+tools_nav_button.pack(fill="x", padx=12, pady=3)
 
 content_frame = tk.Frame(canvas, bg="#1e1e2e")
 
