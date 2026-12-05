@@ -560,10 +560,701 @@ scrollbar.pack(side="right", fill="y")
 canvas.pack(side="left", fill="both", expand=True)
 
 
+# ===== CPU MONITORING PAGE =====
+
+cpu_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+cpu_page_title = tk.Label(
+    cpu_page,
+    text="CPU MONITORING",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#89b4fa"
+)
+
+cpu_page_title.pack(anchor="w", padx=35, pady=(35, 10))
+
+cpu_page_subtitle = tk.Label(
+    cpu_page,
+    text="Detailed CPU information and performance",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+cpu_page_subtitle.pack(anchor="w", padx=35, pady=(0, 25))
+
+cpu_info_frame = tk.Frame(
+    cpu_page,
+    bg="#313244",
+    padx=25,
+    pady=25
+)
+
+cpu_info_frame.pack(fill="x", padx=35, pady=10)
+
+cpu_usage_label = tk.Label(
+    cpu_info_frame,
+    text="CPU Usage: Loading...",
+    font=("Arial", 14, "bold"),
+    bg="#313244",
+    fg="#89b4fa"
+)
+
+cpu_usage_label.pack(anchor="w", pady=10)
+
+cpu_physical_label = tk.Label(
+    cpu_info_frame,
+    text="Physical Cores: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+cpu_physical_label.pack(anchor="w", pady=10)
+
+cpu_logical_label = tk.Label(
+    cpu_info_frame,
+    text="Logical Cores: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+cpu_logical_label.pack(anchor="w", pady=10)
+
+cpu_frequency_label = tk.Label(
+    cpu_info_frame,
+    text="CPU Frequency: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+cpu_frequency_label.pack(anchor="w", pady=10)
+
+
+def refresh_cpu_page():
+    cpu_data = get_cpu_data()
+
+    cpu_usage_label.config(
+        text=f"CPU Usage: {cpu_data['usage']}%"
+    )
+
+    cpu_physical_label.config(
+        text=f"Physical Cores: {cpu_data['physical_cores']}"
+    )
+
+    cpu_logical_label.config(
+        text=f"Logical Cores: {cpu_data['logical_cores']}"
+    )
+
+    cpu_frequency_label.config(
+        text=f"CPU Frequency: {cpu_data['frequency']:.2f} MHz"
+    )
+
+
+def show_cpu_page():
+    main_container.pack_forget()
+
+    cpu_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    refresh_cpu_page()
+
+
+cpu_refresh_button = tk.Button(
+    cpu_page,
+    text="Refresh CPU Information",
+    command=refresh_cpu_page,
+    bg="#45475a",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=10,
+    cursor="hand2"
+)
+
+cpu_refresh_button.pack(anchor="w", padx=35, pady=15)
+
+
+# ===== RAM MONITORING PAGE =====
+
+ram_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+ram_page_title = tk.Label(
+    ram_page,
+    text="RAM MONITORING",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#a6e3a1"
+)
+
+ram_page_title.pack(anchor="w", padx=35, pady=(35, 10))
+
+ram_page_subtitle = tk.Label(
+    ram_page,
+    text="Memory utilization and performance details",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+ram_page_subtitle.pack(anchor="w", padx=35, pady=(0, 25))
+
+ram_info_frame = tk.Frame(
+    ram_page,
+    bg="#313244",
+    padx=25,
+    pady=25
+)
+
+ram_info_frame.pack(fill="x", padx=35, pady=10)
+
+ram_usage_label = tk.Label(
+    ram_info_frame,
+    text="RAM Usage: Loading...",
+    font=("Arial", 14, "bold"),
+    bg="#313244",
+    fg="#a6e3a1"
+)
+
+ram_usage_label.pack(anchor="w", pady=10)
+
+ram_total_label = tk.Label(
+    ram_info_frame,
+    text="Total RAM: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+ram_total_label.pack(anchor="w", pady=10)
+
+ram_used_label = tk.Label(
+    ram_info_frame,
+    text="Used RAM: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+ram_used_label.pack(anchor="w", pady=10)
+
+ram_available_label = tk.Label(
+    ram_info_frame,
+    text="Available RAM: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+ram_available_label.pack(anchor="w", pady=10)
+
+
+def refresh_ram_page():
+    ram_data = get_memory_data()
+
+    ram_usage_label.config(
+        text=f"RAM Usage: {ram_data['percent']}%"
+    )
+
+    ram_total_label.config(
+        text=f"Total RAM: {ram_data['total']:.2f} GB"
+    )
+
+    ram_used_label.config(
+        text=f"Used RAM: {ram_data['used']:.2f} GB"
+    )
+
+    ram_available_label.config(
+        text=f"Available RAM: {ram_data['available']:.2f} GB"
+    )
+
+
+def show_ram_page():
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+
+    ram_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    refresh_ram_page()
+
+
+ram_refresh_button = tk.Button(
+    ram_page,
+    text="Refresh RAM Information",
+    command=refresh_ram_page,
+    bg="#45475a",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=10,
+    cursor="hand2"
+)
+
+ram_refresh_button.pack(anchor="w", padx=35, pady=15)
+
+
+# ===== DISK MONITORING PAGE =====
+
+disk_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+disk_page_title = tk.Label(
+    disk_page,
+    text="DISK MONITORING",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#f9e2af"
+)
+
+disk_page_title.pack(anchor="w", padx=35, pady=(35, 10))
+
+disk_page_subtitle = tk.Label(
+    disk_page,
+    text="Storage utilization and available disk space",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+disk_page_subtitle.pack(anchor="w", padx=35, pady=(0, 25))
+
+disk_info_frame = tk.Frame(
+    disk_page,
+    bg="#313244",
+    padx=25,
+    pady=25
+)
+
+disk_info_frame.pack(fill="x", padx=35, pady=10)
+
+disk_usage_label = tk.Label(
+    disk_info_frame,
+    text="Disk Usage: Loading...",
+    font=("Arial", 14, "bold"),
+    bg="#313244",
+    fg="#f9e2af"
+)
+
+disk_usage_label.pack(anchor="w", pady=10)
+
+disk_total_label = tk.Label(
+    disk_info_frame,
+    text="Total Storage: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+disk_total_label.pack(anchor="w", pady=10)
+
+disk_used_label = tk.Label(
+    disk_info_frame,
+    text="Used Storage: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+disk_used_label.pack(anchor="w", pady=10)
+
+disk_free_label = tk.Label(
+    disk_info_frame,
+    text="Free Storage: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+disk_free_label.pack(anchor="w", pady=10)
+
+
+def refresh_disk_page():
+    disk_data = get_disk_data()
+
+    disk_usage_label.config(
+        text=f"Disk Usage: {disk_data['percent']}%"
+    )
+
+    disk_total_label.config(
+        text=f"Total Storage: {disk_data['total']:.2f} GB"
+    )
+
+    disk_used_label.config(
+        text=f"Used Storage: {disk_data['used']:.2f} GB"
+    )
+
+    disk_free_label.config(
+        text=f"Free Storage: {disk_data['free']:.2f} GB"
+    )
+
+
+def show_disk_page():
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+
+    disk_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    refresh_disk_page()
+
+
+disk_refresh_button = tk.Button(
+    disk_page,
+    text="Refresh Disk Information",
+    command=refresh_disk_page,
+    bg="#45475a",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=10,
+    cursor="hand2"
+)
+
+disk_refresh_button.pack(anchor="w", padx=35, pady=15)
+
+
+# ===== NETWORK MONITORING PAGE =====
+
+network_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+network_page_title = tk.Label(
+    network_page,
+    text="NETWORK MONITORING",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#89b4fa"
+)
+
+network_page_title.pack(
+    anchor="w",
+    padx=35,
+    pady=(35, 10)
+)
+
+network_page_subtitle = tk.Label(
+    network_page,
+    text="Network interfaces, IP addresses and data usage",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+network_page_subtitle.pack(
+    anchor="w",
+    padx=35,
+    pady=(0, 25)
+)
+
+network_info_frame = tk.Frame(
+    network_page,
+    bg="#313244",
+    padx=25,
+    pady=25
+)
+
+network_info_frame.pack(
+    fill="x",
+    padx=35,
+    pady=10
+)
+
+network_interfaces_label = tk.Label(
+    network_info_frame,
+    text="Network Interfaces: Loading...",
+    font=("Arial", 13, "bold"),
+    bg="#313244",
+    fg="#89b4fa",
+    justify="left"
+)
+
+network_interfaces_label.pack(
+    anchor="w",
+    pady=10
+)
+
+network_sent_label = tk.Label(
+    network_info_frame,
+    text="Data Sent: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+network_sent_label.pack(
+    anchor="w",
+    pady=10
+)
+
+network_received_label = tk.Label(
+    network_info_frame,
+    text="Data Received: Loading...",
+    font=("Arial", 12),
+    bg="#313244",
+    fg="white"
+)
+
+network_received_label.pack(
+    anchor="w",
+    pady=10
+)
+
+
+def refresh_network_page():
+
+    network_data = get_network_data()
+
+    interface_text = "NETWORK INTERFACES\n\n"
+
+    if network_data["interfaces"]:
+        for interface in network_data["interfaces"]:
+            interface_text += (
+                f"Interface: {interface['name']}\n"
+                f"IP Address: {interface['ip']}\n\n"
+            )
+    else:
+        interface_text += "No IPv4 interfaces found."
+
+    network_interfaces_label.config(
+        text=interface_text
+    )
+
+    network_sent_label.config(
+        text=f"Data Sent: {network_data['sent']:.2f} MB"
+    )
+
+    network_received_label.config(
+        text=f"Data Received: {network_data['received']:.2f} MB"
+    )
+
+
+def show_network_page():
+
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+
+    network_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    refresh_network_page()
+
+
+network_refresh_button = tk.Button(
+    network_page,
+    text="Refresh Network Information",
+    command=refresh_network_page,
+    bg="#45475a",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=10,
+    cursor="hand2"
+)
+
+network_refresh_button.pack(
+    anchor="w",
+    padx=35,
+    pady=15
+)
+
+
+# ===== PROCESS MONITORING PAGE =====
+
+process_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+process_page_title = tk.Label(
+    process_page,
+    text="PROCESS MONITORING",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#cba6f7"
+)
+
+process_page_title.pack(
+    anchor="w",
+    padx=35,
+    pady=(35, 10)
+)
+
+process_page_subtitle = tk.Label(
+    process_page,
+    text="View top 15 running processes and their RAM usage",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+process_page_subtitle.pack(
+    anchor="w",
+    padx=35,
+    pady=(0, 25)
+)
+
+process_table_frame = tk.Frame(
+    process_page,
+    bg="#313244",
+    padx=15,
+    pady=15
+)
+
+process_table_frame.pack(
+    fill="both",
+    expand=True,
+    padx=35,
+    pady=10
+)
+
+process_text = tk.Text(
+    process_table_frame,
+    height=18,
+    bg="#313244",
+    fg="white",
+    font=("Courier", 10),
+    relief="flat",
+    wrap="none"
+)
+
+process_scrollbar = ttk.Scrollbar(
+    process_table_frame,
+    orient="vertical",
+    command=process_text.yview
+)
+
+process_text.configure(
+    yscrollcommand=process_scrollbar.set
+)
+
+process_scrollbar.pack(
+    side="right",
+    fill="y"
+)
+
+process_text.pack(
+    side="left",
+    fill="both",
+    expand=True
+)
+
+
+def refresh_process_page():
+
+    processes = get_process_data()
+
+    process_text.config(state="normal")
+    process_text.delete("1.0", tk.END)
+
+    process_text.insert(
+        tk.END,
+        f"{'PID':<10}{'PROCESS NAME':<25}"
+        f"{'USERNAME':<20}{'RAM %':<10}\n"
+    )
+
+    process_text.insert(
+        tk.END,
+        "-" * 65 + "\n"
+    )
+
+    if not processes:
+        process_text.insert(
+            tk.END,
+            "No running processes found."
+        )
+
+    for process in processes:
+
+        process_text.insert(
+            tk.END,
+            f"{process['pid']:<10}"
+            f"{str(process['name'] or 'Unknown')[:24]:<25}"
+            f"{str(process['username'] or 'Unknown')[:19]:<20}"
+            f"{process['memory'] or 0:.2f}%\n"
+        )
+
+    process_text.config(state="disabled")
+
+
+def show_process_page():
+
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+    network_page.pack_forget()
+
+    process_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    refresh_process_page()
+
+
+process_refresh_button = tk.Button(
+    process_page,
+    text="Refresh Processes",
+    command=refresh_process_page,
+    bg="#45475a",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=10,
+    cursor="hand2"
+)
+
+process_refresh_button.pack(
+    anchor="w",
+    padx=35,
+    pady=15
+)
+
+
 #SIDEBAR NAVIGATION
 
 def show_dashboard_page():
-    """Return to the top of the existing dashboard."""
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+    network_page.pack_forget()
+    process_page.pack_forget()
+
+    main_container.pack(
+        fill="both",
+        expand=True
+    )
+
     canvas.yview_moveto(0)
 
 
@@ -591,7 +1282,7 @@ dashboard_button.pack(fill="x", padx=12, pady=5)
 cpu_nav_button = tk.Button(
     sidebar_frame,
     text="  CPU Monitoring",
-    command=show_cpu_info,
+    command=show_cpu_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -612,7 +1303,7 @@ cpu_nav_button.pack(fill="x", padx=12, pady=3)
 ram_nav_button = tk.Button(
     sidebar_frame,
     text="  RAM Monitoring",
-    command=show_ram_info,
+    command=show_ram_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -633,7 +1324,7 @@ ram_nav_button.pack(fill="x", padx=12, pady=3)
 disk_nav_button = tk.Button(
     sidebar_frame,
     text="  Disk Monitoring",
-    command=show_disk_info,
+    command=show_disk_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -649,12 +1340,11 @@ disk_nav_button = tk.Button(
 
 disk_nav_button.pack(fill="x", padx=12, pady=3)
 
-
-# Disk Navigation Button
+# Network Navigation Button
 disk_nav_button = tk.Button(
     sidebar_frame,
-    text="  Disk Monitoring",
-    command=show_disk_info,
+    text=" Network Monitoring",
+    command=show_network_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -669,13 +1359,12 @@ disk_nav_button = tk.Button(
 )
 
 disk_nav_button.pack(fill="x", padx=12, pady=3)
-
 
 # Process Navigation Button
 process_nav_button = tk.Button(
     sidebar_frame,
     text="  Process Monitoring",
-    command=show_process_info,
+    command=show_process_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
