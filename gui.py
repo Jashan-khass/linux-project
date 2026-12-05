@@ -858,6 +858,31 @@ github_commits_frame.pack(
     pady=5
 )
 
+# GitHub Issues Section
+github_issues_frame = tk.Frame(
+    github_frame,
+    bg="#313244"
+)
+
+github_issues_frame.pack(
+    anchor="w",
+    fill="x",
+    pady=5
+)
+
+
+# GitHub Contributors Section
+github_contributors_frame = tk.Frame(
+    github_frame,
+    bg="#313244"
+)
+
+github_contributors_frame.pack(
+    anchor="w",
+    fill="x",
+    pady=5
+)
+
 github_activity_label = tk.Label(
     github_frame,
     text="Commits: -- | Issues: -- | Contributors: --",
@@ -973,6 +998,104 @@ def update_github_widgets(data):
             fg="white"
         )
         unavailable_label.pack(anchor="w")
+
+    # Clear old issue widgets
+    for widget in github_issues_frame.winfo_children():
+        widget.destroy()
+
+
+    if issues:
+        issues_heading = tk.Label(
+            github_issues_frame,
+            text="GITHUB ISSUES:",
+            font=("Arial", 10, "bold"),
+            bg="#313244",
+            fg="white"
+        )
+        issues_heading.pack(anchor="w", pady=4)
+
+        for index, issue in enumerate(issues[:5], start=1):
+
+            issue_url = (
+                f"{repository['url']}/issues/{issue['number']}"
+            )
+
+            issue_link = tk.Label(
+                github_issues_frame,
+                text=f"{index}. #{issue['number']} - {issue['title']}",
+                font=("Arial", 9, "underline"),
+                bg="#313244",
+                fg="#89b4fa",
+                cursor="hand2",
+                wraplength=700,
+                justify="left"
+            )
+            issue_link.pack(anchor="w", pady=3)
+
+            issue_link.bind(
+                "<Button-1>",
+                lambda event, url=issue_url: webbrowser.open(url)
+            )
+
+    else:
+        no_issues_label = tk.Label(
+            github_issues_frame,
+            text="No GitHub issues found",
+            font=("Arial", 9),
+            bg="#313244",
+            fg="#a6adc8"
+        )
+        no_issues_label.pack(anchor="w")
+
+    # Clear old contributor widgets
+    for widget in github_contributors_frame.winfo_children():
+        widget.destroy()
+
+
+    if contributors:
+        contributors_heading = tk.Label(
+            github_contributors_frame,
+            text="GITHUB CONTRIBUTORS:",
+            font=("Arial", 10, "bold"),
+            bg="#313244",
+            fg="white"
+        )
+        contributors_heading.pack(anchor="w", pady=4)
+
+        for index, contributor in enumerate(
+            contributors[:5],
+            start=1
+        ):
+
+            contributor_url = contributor["profile"]
+
+            contributor_link = tk.Label(
+                github_contributors_frame,
+                text=(
+                    f"{index}. {contributor['username']} "
+                    f"({contributor['contributions']} contributions)"
+                ),
+                font=("Arial", 9, "underline"),
+                bg="#313244",
+                fg="#89b4fa",
+                cursor="hand2"
+            )
+            contributor_link.pack(anchor="w", pady=3)
+
+            contributor_link.bind(
+                "<Button-1>",
+                lambda event, url=contributor_url: webbrowser.open(url)
+            )
+
+    else:
+        no_contributors_label = tk.Label(
+            github_contributors_frame,
+            text="No contributors found",
+            font=("Arial", 9),
+            bg="#313244",
+            fg="#a6adc8"
+        )
+        no_contributors_label.pack(anchor="w")
 
     github_activity_label.config(
         text=(
