@@ -847,19 +847,16 @@ github_stats_label = tk.Label(
 
 github_stats_label.pack(anchor="w", pady=4)
 
-
-github_commits_label = tk.Label(
+github_commits_frame = tk.Frame(
     github_frame,
-    text="Recent Commits: Not loaded",
-    font=("Arial", 10),
-    bg="#313244",
-    fg="white",
-    wraplength=750,
-    justify="left",
-    anchor="w"
+    bg="#313244"
 )
 
-github_commits_label.pack(anchor="w", pady=5)
+github_commits_frame.pack(
+    anchor="w",
+    fill="x",
+    pady=5
+)
 
 github_activity_label = tk.Label(
     github_frame,
@@ -907,22 +904,75 @@ def update_github_widgets(data):
         github_repository_url = None
         github_repo_label.config(text="Repository: Unavailable")
 
+    # Clear old commit widgets before displaying new data
+    for widget in github_commits_frame.winfo_children():
+        widget.destroy()
+
+
     if commits:
-        commit_text = "RECENT COMMITS:\n"
+        heading = tk.Label(
+            github_commits_frame,
+            text="RECENT COMMITS:",
+            font=("Arial", 10, "bold"),
+            bg="#313244",
+            fg="white"
+        )
+        heading.pack(anchor="w", pady=4)
 
         for index, commit in enumerate(commits[:5], start=1):
-            commit_text += (
-                f"\n{index}. {commit['message']}\n"
-                f"   Author: {commit['author']}\n"
-                f"   ID: {commit['id']}\n"
+
+            commit_row = tk.Frame(
+                github_commits_frame,
+                bg="#313244"
+            )
+            commit_row.pack(anchor="w", fill="x", pady=5)
+
+            commit_message = tk.Label(
+                commit_row,
+                text=f"{index}. {commit['message']}",
+                font=("Arial", 10),
+                bg="#313244",
+                fg="white",
+                wraplength=700,
+                justify="left"
+            )
+            commit_message.pack(anchor="w")
+
+            author_label = tk.Label(
+                commit_row,
+                text=f"   Author: {commit['author']}",
+                font=("Arial", 9),
+                bg="#313244",
+                fg="#a6adc8"
+            )
+            author_label.pack(anchor="w")
+
+            commit_url = f"{repository['url']}/commit/{commit['id']}"
+
+            commit_link = tk.Label(
+                commit_row,
+                text=f"   Commit ID: {commit['id']}",
+                font=("Arial", 9, "underline"),
+                bg="#313244",
+                fg="#89b4fa",
+                cursor="hand2"
+            )
+            commit_link.pack(anchor="w")
+
+            commit_link.bind(
+                "<Button-1>",
+                lambda event, url=commit_url: webbrowser.open(url)
             )
 
-        github_commits_label.config(text=commit_text)
-
     else:
-        github_commits_label.config(
-            text="Recent Commits: Unavailable"
+        unavailable_label = tk.Label(
+            github_commits_frame,
+            text="Recent Commits: Unavailable",
+            font=("Arial", 10),
+            bg="#313244",
+            fg="white"
         )
+        unavailable_label.pack(anchor="w")
 
     github_activity_label.config(
         text=(
