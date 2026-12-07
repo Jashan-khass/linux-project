@@ -460,6 +460,136 @@ def update_process_count():
      
 # Main application window
 root = tk.Tk()
+# THEME CONFIGURATION
+
+DARK_THEME = {
+    "background": "#1e1e2e",
+    "sidebar": "#181825",
+    "card": "#313244",
+    "text": "#cdd6f4",
+    "accent": "#cba6f7",
+    "secondary_text": "#a6adc8"
+}
+
+LIGHT_THEME = {
+    "background": "#eff1f5",
+    "sidebar": "#dce0e8",
+    "card": "#ffffff",
+    "text": "#4c4f69",
+    "accent": "#8839ef",
+    "secondary_text": "#6c6f85"
+}
+
+current_theme = DARK_THEME
+
+def apply_theme(theme):
+
+    global current_theme
+
+    current_theme = theme
+
+    root.configure(
+        bg=current_theme["background"]
+    )
+
+    app_shell.configure(
+        bg=current_theme["background"]
+    )
+
+    sidebar_frame.configure(
+        bg=current_theme["sidebar"]
+    )
+
+    update_widget_theme(root)
+
+    # UPDATE MATPLOTLIB GRAPH THEME
+
+    figure.patch.set_facecolor(current_theme["card"])
+
+    for chart in axes:
+
+        chart.set_facecolor(
+            current_theme["background"]
+        )
+
+        chart.title.set_color(
+            current_theme["text"]
+        )
+
+        chart.tick_params(
+            colors=current_theme["text"]
+        )
+
+        chart.grid(
+            color=current_theme["secondary_text"],
+            linestyle="--",
+            alpha=0.5
+        )
+
+        for spine in chart.spines.values():
+            spine.set_color(
+                current_theme["secondary_text"]
+            )
+
+    chart_canvas.get_tk_widget().configure(
+        bg=current_theme["card"]
+    )
+
+    chart_canvas.draw_idle()
+
+    theme_button.configure(
+        bg=current_theme["sidebar"],
+        fg=current_theme["text"],
+        activebackground=current_theme["card"],
+        activeforeground=current_theme["text"]
+    )
+
+def update_widget_theme(widget):
+
+    color_map = {
+        "#1e1e2e": current_theme["background"],
+        "#eff1f5": current_theme["background"],
+
+        "#181825": current_theme["sidebar"],
+        "#dce0e8": current_theme["sidebar"],
+
+        "#313244": current_theme["card"],
+        "#ffffff": current_theme["card"],
+
+        "#cdd6f4": current_theme["text"],
+        "white": current_theme["text"],
+        "#4c4f69": current_theme["text"],
+
+        "#cba6f7": current_theme["accent"],
+        "#8839ef": current_theme["accent"],
+
+        "#a6adc8": current_theme["secondary_text"],
+        "#6c6f85": current_theme["secondary_text"],
+
+        "#45475a": current_theme["card"],
+        "#585b70": current_theme["card"]
+    }
+
+    try:
+        old_bg = widget.cget("bg")
+
+        if old_bg in color_map:
+            widget.configure(bg=color_map[old_bg])
+
+    except tk.TclError:
+        pass
+
+    try:
+        old_fg = widget.cget("fg")
+
+        if old_fg in color_map:
+            widget.configure(fg=color_map[old_fg])
+
+    except tk.TclError:
+        pass
+
+    for child in widget.winfo_children():
+        update_widget_theme(child)
 
 # Window title
 root.title("Linux System Manager")
@@ -1241,6 +1371,471 @@ process_refresh_button.pack(
 )
 
 
+# ===== PROCESS SEARCH PAGE =====
+
+search_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+search_page_title = tk.Label(
+    search_page,
+    text="PROCESS SEARCH",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#cba6f7"
+)
+
+search_page_title.pack(
+    anchor="w",
+    padx=35,
+    pady=(35, 10)
+)
+
+search_page_subtitle = tk.Label(
+    search_page,
+    text="Search running processes using PID or process name",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+search_page_subtitle.pack(
+    anchor="w",
+    padx=35,
+    pady=(0, 25)
+)
+
+search_input_frame = tk.Frame(
+    search_page,
+    bg="#313244",
+    padx=20,
+    pady=20
+)
+
+search_input_frame.pack(
+    fill="x",
+    padx=35,
+    pady=10
+)
+
+search_entry = tk.Entry(
+    search_input_frame,
+    font=("Arial", 12),
+    bg="#45475a",
+    fg="white",
+    insertbackground="white",
+    relief="flat",
+    width=40
+)
+
+search_entry.pack(
+    side="left",
+    padx=10,
+    ipady=8
+)
+
+search_result_box = tk.Text(
+    search_page,
+    height=15,
+    bg="#313244",
+    fg="white",
+    font=("Courier", 10),
+    relief="flat",
+    padx=15,
+    pady=15
+)
+
+search_result_box.pack(
+    fill="both",
+    expand=True,
+    padx=35,
+    pady=15
+)
+
+
+def search_process_page():
+
+    search_term = search_entry.get().strip()
+
+    search_result_box.config(state="normal")
+    search_result_box.delete("1.0", tk.END)
+
+    if not search_term:
+        search_result_box.insert(
+            tk.END,
+            "Please enter a PID or process name."
+        )
+
+    else:
+        results = find_process_data(search_term)
+
+        if results:
+            search_result_box.insert(
+                tk.END,
+                f"Found {len(results)} matching process(es)\n\n"
+            )
+
+            for process in results:
+                search_result_box.insert(
+                    tk.END,
+                    f"PID: {process['pid']}\n"
+                    f"Name: {process['name']}\n"
+                    f"Username: {process['username'] or 'Unknown'}\n"
+                    f"RAM Usage: {process['memory'] or 0:.2f}%\n"
+                    f"{'-' * 40}\n"
+                )
+
+        else:
+            search_result_box.insert(
+                tk.END,
+                "Process not found!"
+            )
+
+    search_result_box.config(state="disabled")
+
+
+search_button = tk.Button(
+    search_input_frame,
+    text="Search Process",
+    command=search_process_page,
+    bg="#89b4fa",
+    fg="#1e1e2e",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=8,
+    cursor="hand2"
+)
+
+search_button.pack(
+    side="left",
+    padx=10
+)
+
+
+def show_search_page():
+
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+    network_page.pack_forget()
+    process_page.pack_forget()
+
+    search_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    search_entry.delete(0, tk.END)
+
+    search_result_box.config(state="normal")
+    search_result_box.delete("1.0", tk.END)
+    search_result_box.config(state="disabled")
+
+
+# ===== SYSTEM HEALTH PAGE =====
+
+health_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+health_page_title = tk.Label(
+    health_page,
+    text="SYSTEM HEALTH",
+    font=("Arial", 24, "bold"),
+    bg="#1e1e2e",
+    fg="#a6e3a1"
+)
+
+health_page_title.pack(
+    anchor="w",
+    padx=35,
+    pady=(35, 10)
+)
+
+health_page_subtitle = tk.Label(
+    health_page,
+    text="Monitor overall system performance and health status",
+    font=("Arial", 11),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+health_page_subtitle.pack(
+    anchor="w",
+    padx=35,
+    pady=(0, 25)
+)
+
+health_info_frame = tk.Frame(
+    health_page,
+    bg="#313244",
+    padx=25,
+    pady=25
+)
+
+health_info_frame.pack(
+    fill="x",
+    padx=35,
+    pady=10
+)
+
+health_status_label = tk.Label(
+    health_info_frame,
+    text="SYSTEM STATUS: Loading...",
+    font=("Arial", 18, "bold"),
+    bg="#313244",
+    fg="white"
+)
+
+health_status_label.pack(
+    anchor="w",
+    pady=15
+)
+
+health_cpu_label = tk.Label(
+    health_info_frame,
+    text="CPU Usage: Loading...",
+    font=("Arial", 13),
+    bg="#313244",
+    fg="white"
+)
+
+health_cpu_label.pack(
+    anchor="w",
+    pady=10
+)
+
+health_ram_label = tk.Label(
+    health_info_frame,
+    text="RAM Usage: Loading...",
+    font=("Arial", 13),
+    bg="#313244",
+    fg="white"
+)
+
+health_ram_label.pack(
+    anchor="w",
+    pady=10
+)
+
+health_disk_label = tk.Label(
+    health_info_frame,
+    text="Disk Usage: Loading...",
+    font=("Arial", 13),
+    bg="#313244",
+    fg="white"
+)
+
+health_disk_label.pack(
+    anchor="w",
+    pady=10
+)
+
+health_messages_label = tk.Label(
+    health_info_frame,
+    text="Health Messages: Loading...",
+    font=("Arial", 11),
+    bg="#313244",
+    fg="#a6adc8",
+    justify="left",
+    wraplength=700
+)
+
+health_messages_label.pack(
+    anchor="w",
+    pady=15
+)
+
+
+def refresh_health_page():
+
+    data = get_health_data()
+
+    status_colors = {
+        "NORMAL": "#22c55e",
+        "WARNING": "#facc15",
+        "CRITICAL": "#ef4444"
+    }
+
+    health_status_label.config(
+        text=f"SYSTEM STATUS: {data['status']}",
+        fg=status_colors.get(data["status"], "white")
+    )
+
+    health_cpu_label.config(
+        text=f"CPU Usage: {data['cpu']}%"
+    )
+
+    health_ram_label.config(
+        text=f"RAM Usage: {data['ram']}%"
+    )
+
+    health_disk_label.config(
+        text=f"Disk Usage: {data['disk']}%"
+    )
+
+    messages = []
+
+    for warning in data["warnings"]:
+        messages.append(f"WARNING: {warning}")
+
+    for message in data["critical"]:
+        messages.append(f"CRITICAL: {message}")
+
+    if not messages:
+        messages.append(
+            "All monitored resources are within healthy limits."
+        )
+
+    health_messages_label.config(
+        text="HEALTH MESSAGES\n\n" + "\n".join(messages)
+    )
+
+
+def show_health_page():
+
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+    network_page.pack_forget()
+    process_page.pack_forget()
+    search_page.pack_forget()
+    github_page.pack_forget()
+
+    health_page.pack(
+        fill="both",
+        expand=True
+    )
+
+    refresh_health_page()
+
+# GITHUB REPOSITORY PAGE
+
+github_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+github_page_title = tk.Label(
+    github_page,
+    text="GitHub Repository",
+    font=("Arial", 22, "bold"),
+    bg="#1e1e2e",
+    fg="#cba6f7"
+)
+
+github_page_title.pack(
+    anchor="w",
+    padx=30,
+    pady=(25, 5)
+)
+
+github_page_subtitle = tk.Label(
+    github_page,
+    text="Repository activity, commits, issues and contributors",
+    font=("Arial", 10),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+github_page_subtitle.pack(
+    anchor="w",
+    padx=30,
+    pady=(0, 20)
+)
+
+# SYSTEM TOOLS PAGE
+
+tools_page = tk.Frame(
+    main_area,
+    bg="#1e1e2e"
+)
+
+tools_page_title = tk.Label(
+    tools_page,
+    text="System Tools",
+    font=("Arial", 22, "bold"),
+    bg="#1e1e2e",
+    fg="#cba6f7"
+)
+
+tools_page_title.pack(
+    anchor="w",
+    padx=30,
+    pady=(25, 5)
+)
+
+tools_page_subtitle = tk.Label(
+    tools_page,
+    text="Access system monitoring, diagnostics and reporting tools",
+    font=("Arial", 10),
+    bg="#1e1e2e",
+    fg="#a6adc8"
+)
+
+tools_page_subtitle.pack(
+    anchor="w",
+    padx=30,
+    pady=(0, 20)
+)
+
+def show_tools_page():
+
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+    network_page.pack_forget()
+    process_page.pack_forget()
+    search_page.pack_forget()
+    health_page.pack_forget()
+    github_page.pack_forget()
+
+    tools_page.pack(
+        fill="both",
+        expand=True
+    )
+
+def show_github_page():
+
+    main_container.pack_forget()
+    cpu_page.pack_forget()
+    ram_page.pack_forget()
+    disk_page.pack_forget()
+    network_page.pack_forget()
+    process_page.pack_forget()
+    search_page.pack_forget()
+    health_page.pack_forget()
+
+    github_page.pack(
+        fill="both",
+        expand=True
+    )
+health_refresh_button = tk.Button(
+    health_page,
+    text="Run Health Check",
+    command=refresh_health_page,
+    bg="#45475a",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    padx=15,
+    pady=10,
+    cursor="hand2"
+)
+
+health_refresh_button.pack(
+    anchor="w",
+    padx=35,
+    pady=15
+)
+
+
 #SIDEBAR NAVIGATION
 
 def show_dashboard_page():
@@ -1249,6 +1844,10 @@ def show_dashboard_page():
     disk_page.pack_forget()
     network_page.pack_forget()
     process_page.pack_forget()
+    search_page.pack_forget()
+    health_page.pack_forget()
+    github_page.pack_forget()
+    tools_page.pack_forget()
 
     main_container.pack(
         fill="both",
@@ -1385,7 +1984,7 @@ process_nav_button.pack(fill="x", padx=12, pady=3)
 search_nav_button = tk.Button(
     sidebar_frame,
     text="  Process Search",
-    command=show_search_window,
+    command=show_search_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -1406,7 +2005,7 @@ search_nav_button.pack(fill="x", padx=12, pady=3)
 health_nav_button = tk.Button(
     sidebar_frame,
     text="  System Health",
-    command=show_health_info,
+    command=show_health_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -1438,7 +2037,7 @@ def show_github_section():
 github_nav_button = tk.Button(
     sidebar_frame,
     text="  GitHub Repository",
-    command=show_github_section,
+    command=show_github_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -1470,7 +2069,7 @@ def show_tools_section():
 tools_nav_button = tk.Button(
     sidebar_frame,
     text="  System Tools",
-    command=show_tools_section,
+    command=show_tools_page,
     bg="#181825",
     fg="#cdd6f4",
     activebackground="#45475a",
@@ -1485,6 +2084,41 @@ tools_nav_button = tk.Button(
 )
 
 tools_nav_button.pack(fill="x", padx=12, pady=3)
+
+# THEME TOGGLE
+
+def toggle_theme():
+
+    if current_theme == DARK_THEME:
+        apply_theme(LIGHT_THEME)
+        theme_button.config(text="🌙 Dark Mode")
+    else:
+        apply_theme(DARK_THEME)
+        theme_button.config(text="☀ Light Mode")
+
+
+theme_button = tk.Button(
+    sidebar_frame,
+    text="☀ Light Mode",
+    command=toggle_theme,
+    bg="#181825",
+    fg="#cdd6f4",
+    activebackground="#45475a",
+    activeforeground="white",
+    font=("Arial", 11, "bold"),
+    relief="flat",
+    bd=0,
+    anchor="w",
+    padx=15,
+    pady=12,
+    cursor="hand2"
+)
+
+theme_button.pack(
+    fill="x",
+    padx=12,
+    pady=15
+)
 
 content_frame = tk.Frame(canvas, bg="#1e1e2e")
 
@@ -1785,7 +2419,7 @@ process_count_label.pack(anchor="w", pady=8)
 # GITHUB REPOSITORY DASHBOARD
 
 github_frame = tk.Frame(
-    content_frame,
+    github_page,
     bg="#313244",
     padx=15,
     pady=12
@@ -2153,7 +2787,7 @@ github_refresh_button.pack(anchor="w", pady=8)
 # SYSTEM TOOLS SECTION
 
 tools_title = tk.Label(
-    content_frame,
+    tools_page,
     text="SYSTEM TOOLS",
     font=("Arial", 16, "bold"),
     bg="#1e1e2e",
@@ -2161,7 +2795,7 @@ tools_title = tk.Label(
 )
 tools_title.pack(anchor="w", padx=35, pady=(15, 10))
 
-tools_frame = tk.Frame(content_frame, bg="#1e1e2e")
+tools_frame = tk.Frame(tools_page, bg="#1e1e2e")
 tools_frame.pack(fill="x", padx=30)
 
 tools_frame.columnconfigure((0, 1), weight=1)
@@ -2188,43 +2822,49 @@ def create_tool_button(parent, text, command, row, column):
 
 create_tool_button(
     tools_frame, "CPU Information",
-    show_cpu_info, 0, 0
+    lambda: open_tool_page(show_cpu_page), 0, 0
 )
 
 create_tool_button(
     tools_frame, "RAM Information",
-    show_ram_info, 0, 1
+    lambda: open_tool_page(show_ram_page), 0, 1
 )
 
 create_tool_button(
     tools_frame, "Disk Information",
-    show_disk_info, 1, 0
+    lambda: open_tool_page(show_disk_page), 1, 0
 )
 
 create_tool_button(
     tools_frame, "Network Information",
-    show_network_info, 1, 1
+    lambda: open_tool_page(show_network_page), 1, 1
 )
 
 create_tool_button(
     tools_frame, "Process Monitoring",
-    show_process_info, 2, 0
+    lambda: open_tool_page(show_process_page), 2, 0
 )
 
 create_tool_button(
     tools_frame, "Process Search",
-    show_search_window, 2, 1
+    lambda: open_tool_page(show_search_page), 2, 1
 )
 
 create_tool_button(
     tools_frame, "System Health Check",
-    show_health_info, 3, 0
+    lambda: open_tool_page(show_health_page), 3, 0
 )
 
 report_button = create_tool_button(
     tools_frame, "Generate JSON Report",
     generate_gui_report, 3, 1
 )
+
+def open_tool_page(page_function):
+
+    tools_page.pack_forget()
+
+    page_function()
 
 # Start live dashboard
 update_dashboard()
