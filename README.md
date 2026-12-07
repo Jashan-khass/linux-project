@@ -1,14 +1,15 @@
 # 🖥️ Linux System Manager
 
-A Python-based Linux System Monitoring Application that provides real-time system resource monitoring through both a Command Line Interface (CLI) and a Graphical User Interface (GUI).
+A Python-based Linux System Monitoring Application that provides real-time system resource monitoring through both a Command Line Interface (CLI) and a modern Graphical User Interface (GUI).
 
-Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, disk, network activity, running processes and overall system health.
+Built using Python, Tkinter, psutil, and Matplotlib, this project helps monitor CPU, RAM, disk, network activity, running processes, and overall system health.
 
 ## 🚀 Features
 
 ### 1. Command Line Interface (CLI)
+
 - Interactive terminal menu
-- CPU, RAM and Disk information
+- CPU, RAM, and Disk information
 - Network information
 - System information
 - Live system monitoring
@@ -18,66 +19,90 @@ Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, dis
 - JSON report generation
 
 ### 2. Graphical User Interface (GUI)
-- Modern dark-themed dashboard
-- CPU, RAM and Disk usage cards
+
+- Modern dashboard with sidebar navigation
+- Dark Mode and Light Mode themes
+- CPU, RAM, and Disk usage cards
 - Live resource usage progress bars
-- Real-time CPU, RAM and Disk monitoring charts
+- Real-time CPU, RAM, and Disk monitoring charts
 - Dynamic color-coded system status indicator
-- Automatic NORMAL, WARNING and CRITICAL status detection
 - System information panel
 - Running process counter
 - Automatic dashboard refresh
 - Last Updated timestamp
 - Manual dashboard refresh
-- Dedicated information windows
-- Process monitoring and search
-- System health checker
-- JSON report generation with multiple-click protection
+- Dedicated monitoring pages
+- Integrated System Tools navigation
+- Process monitoring and search pages
+- System health monitoring page
+- JSON report generation
 - Background report generation using threading
+- Multiple-click protection during report generation
 
 ### 3. CPU Monitoring
+
 - CPU usage percentage
-- Physical and logical CPU cores
+- Physical CPU cores
+- Logical CPU cores
 - CPU frequency
-- CPU usage status
+- Dedicated CPU monitoring page
+- CPU usage visualization
 
 ### 4. RAM Monitoring
+
 - Total RAM
 - Used RAM
 - Available RAM
 - RAM usage percentage
 - Memory warnings
+- Dedicated RAM monitoring page
 
 ### 5. Disk Monitoring
+
 - Total disk space
 - Used disk space
 - Free disk space
 - Disk usage percentage
 - Disk status
+- Dedicated Disk monitoring page
 
 ### 6. Network Monitoring
+
 - Network interfaces
 - IP addresses
 - MAC addresses
 - Data sent and received
+- Dedicated Network monitoring page
 
 ### 7. Process Monitoring
+
 - Running process list
 - Process ID (PID)
 - Process name
 - Process username
 - RAM usage percentage
 - Top processes sorted by RAM usage
+- Dedicated Process Monitoring page
 
-### 8. System Health Check
+### 8. Process Search
+
+- Search processes by name
+- Search processes using PID
+- Display matching process details
+- Dedicated Process Search page
+
+### 9. System Health Check
+
 - CPU usage monitoring
 - RAM usage monitoring
 - Disk usage monitoring
-- NORMAL, WARNING and CRITICAL status
+- NORMAL, WARNING, and CRITICAL status
 - Resource warnings and critical alerts
+- Dedicated System Health page
 
-### 9. Dynamic System Status Indicator
-- Automatically monitors CPU, RAM and Disk usage
+### 10. Dynamic System Status Indicator
+
+- Automatically monitors CPU, RAM, and Disk usage
 - Updates system status every second
 - Green indicator for NORMAL status
 - Yellow indicator for WARNING status
@@ -85,7 +110,8 @@ Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, dis
 - WARNING threshold: 80% resource usage
 - CRITICAL threshold: 90% resource usage
 
-### 10. JSON Report Generator
+### 11. JSON Report Generator
+
 - Generate system monitoring reports
 - Export system information in JSON format
 - Save reports inside the reports directory
@@ -93,21 +119,36 @@ Built using Python, Tkinter and psutil, this project helps monitor CPU, RAM, dis
 - Prevent multiple clicks during report generation
 - Success and error notifications
 
+### 12. GitHub Repository Integration
+
+- Display GitHub repository information
+- Show repository name and description
+- Display stars and forks
+- View recent repository commits
+- View repository issues
+- View contributors
+- Refresh GitHub repository data
+- Open repository-related links
+
 ## 📸 Application Screenshot
 
 ### GUI Dashboard
 
-![Linux System Manager Dashboard](screenshots/dashboard.png)
+[Linux System Manager Dashboard](https://github.com/Jashan-khass/linux-project/blob/main/screenshots/dashboard.png)
+
+[View Full-Size Screenshot](https://github.com/Jashan-khass/linux-project/raw/main/screenshots/dashboard.png)
 
 ## 🛠️ Technologies Used
 
-- Python 3
-- psutil – System and process monitoring
-- Tkinter – Graphical User Interface
-- ttk – GUI widgets and progress bars
-- Matplotlib – System monitoring charts
-- Linux (Ubuntu on WSL2)
-- Git and GitHub
+- **Python 3** – Application development
+- **psutil** – System and process monitoring
+- **Tkinter** – Graphical User Interface
+- **ttk** – GUI widgets and progress bars
+- **Matplotlib** – Real-time system monitoring charts
+- **Requests** – API communication
+- **GitHub REST API** – Repository information and activity
+- **Linux (Ubuntu on WSL2)** – Development and testing environment
+- **Git and GitHub** – Version control and project hosting
 
 ## 📁 Project Structure
 
@@ -133,6 +174,12 @@ system-manager/
 │   ├── report.py
 │   └── health.py
 │
+├── github_api/
+│   └── GitHub API integration files
+│
+├── screenshots/
+│   └── dashboard.png
+│
 └── reports/
     └── Generated JSON reports
 ```
@@ -151,13 +198,16 @@ git clone https://github.com/Jashan-khass/linux-project.git
 cd linux-project
 ```
 
-### 3. Install dependencies
-
-On Ubuntu:
+### 3. Update Ubuntu packages
 
 ```bash
 sudo apt update
-sudo apt install python3-psutil python3-tk python3-matplotlib -y
+```
+
+### 4. Install dependencies
+
+```bash
+sudo apt install python3 python3-psutil python3-tk python3-matplotlib python3-requests -y
 ```
 
 ## ▶️ How to Run
@@ -174,7 +224,7 @@ Choose your preferred mode:
 2. Graphical User Interface (GUI)
 3. Exit
 
-You can also run the CLI or GUI separately:
+You can also run the CLI or GUI separately.
 
 **Run CLI:**
 
@@ -195,9 +245,12 @@ python3 gui.py
 - System resource monitoring
 - Process management and searching
 - GUI development using Tkinter
+- Dark and Light theme implementation
 - Data visualization using Matplotlib
 - Multithreading in Python
 - Modular Python programming
+- REST API integration
+- GitHub API integration
 - JSON report generation
 - Git and GitHub version control
 
@@ -209,6 +262,8 @@ python3 gui.py
 - Improved dashboard customization
 - Additional report formats
 - Configurable monitoring thresholds
+- Historical system performance reports
+- More advanced GitHub analytics
 
 ## 👨‍💻 Author
 
