@@ -9,7 +9,7 @@ def main():
     print("\nGITHUB API INTEGRATION TEST")
 
     # Repository
-    print("\n--- REPOSITORY ---")
+    print("\n REPOSITORY")
     repository = get_repository_info()
 
     if repository:
@@ -18,7 +18,7 @@ def main():
         print("Language:", repository["language"])
 
     # Commits
-    print("\n--- RECENT COMMITS ---")
+    print("\n RECENT COMMITS")
     commits = get_recent_commits()
 
     if commits is not None:
@@ -28,14 +28,14 @@ def main():
             print(commit["id"], "-", commit["message"])
 
     # Issues
-    print("\n--- ISSUES ---")
+    print("\nISSUES")
     issues = get_repository_issues()
 
     if issues is not None:
         print("Total issues fetched:", len(issues))
 
     # Contributors
-    print("\n--- CONTRIBUTORS ---")
+    print("\nCONTRIBUTORS")
     contributors = get_repository_contributors()
 
     if contributors is not None:

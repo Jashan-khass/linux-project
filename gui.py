@@ -606,12 +606,12 @@ root.configure(bg="#1e1e2e")
 root.minsize(950, 700)
 
 
-# ===== MAIN APPLICATION LAYOUT =====
+# MAIN APPLICATION LAYOUT
 
 app_shell = tk.Frame(root, bg="#1e1e2e")
 app_shell.pack(fill="both", expand=True)
 
-# ===== LEFT SIDEBAR =====
+# LEFT SIDEBAR
 
 sidebar_frame = tk.Frame(
     app_shell,
@@ -655,7 +655,7 @@ nav_heading = tk.Label(
 
 nav_heading.pack(anchor="w", padx=20, pady=(10, 10))
 
-# ===== RIGHT MAIN AREA =====
+# RIGHT MAIN AREA
 
 main_area = tk.Frame(
     app_shell,
@@ -690,7 +690,7 @@ scrollbar.pack(side="right", fill="y")
 canvas.pack(side="left", fill="both", expand=True)
 
 
-# ===== CPU MONITORING PAGE =====
+# CPU MONITORING PAGE
 
 cpu_page = tk.Frame(
     main_area,
@@ -814,7 +814,7 @@ cpu_refresh_button = tk.Button(
 cpu_refresh_button.pack(anchor="w", padx=35, pady=15)
 
 
-# ===== RAM MONITORING PAGE =====
+# RAM MONITORING PAGE
 
 ram_page = tk.Frame(
     main_area,
@@ -939,7 +939,7 @@ ram_refresh_button = tk.Button(
 ram_refresh_button.pack(anchor="w", padx=35, pady=15)
 
 
-# ===== DISK MONITORING PAGE =====
+# DISK MONITORING PAGE
 
 disk_page = tk.Frame(
     main_area,
@@ -1065,7 +1065,7 @@ disk_refresh_button = tk.Button(
 disk_refresh_button.pack(anchor="w", padx=35, pady=15)
 
 
-# ===== NETWORK MONITORING PAGE =====
+# NETWORK MONITORING PAGE
 
 network_page = tk.Frame(
     main_area,
@@ -1217,7 +1217,7 @@ network_refresh_button.pack(
 )
 
 
-# ===== PROCESS MONITORING PAGE =====
+# PROCESS MONITORING PAGE
 
 process_page = tk.Frame(
     main_area,
@@ -1371,7 +1371,7 @@ process_refresh_button.pack(
 )
 
 
-# ===== PROCESS SEARCH PAGE =====
+# PROCESS SEARCH PAGE
 
 search_page = tk.Frame(
     main_area,
@@ -1535,7 +1535,7 @@ def show_search_page():
     search_result_box.config(state="disabled")
 
 
-# ===== SYSTEM HEALTH PAGE =====
+# SYSTEM HEALTH PAGE
 
 health_page = tk.Frame(
     main_area,
