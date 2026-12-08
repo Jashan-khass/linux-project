@@ -11,7 +11,7 @@ def live_monitor():
 
             os.system("clear")
 
-            print("     LIVE SYSTEM MONITOR")
+            print("LIVE SYSTEM MONITOR")
 
             # CPU Monitoring
             cpu = psutil.cpu_percent(interval=1)
